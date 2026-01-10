@@ -2,9 +2,9 @@ document.addEventListener('DOMContentLoaded', () => {
 	const burger = document.querySelector('.desktop-burger');
 	const menu = document.querySelector('.desktop-menu');
 	const mobileIcon = document.querySelector('.mobile-menu-icon');
-	if (!menu) return;
 
 	const setOpen = (open) => {
+		if (!menu) return;
 		menu.classList.toggle('open', !!open);
 		menu.setAttribute('aria-hidden', open ? 'false' : 'true');
 		if (burger) burger.classList.toggle('active', !!open);
@@ -15,23 +15,25 @@ document.addEventListener('DOMContentLoaded', () => {
 	if (burger) {
 		burger.addEventListener('click', (e) => {
 			e.stopPropagation();
-			setOpen(!menu.classList.contains('open'));
+			setOpen(!menu || !menu.classList.contains('open'));
 		});
 	}
 
 	if (mobileIcon) {
 		mobileIcon.addEventListener('click', (e) => {
 			e.stopPropagation();
-			setOpen(!menu.classList.contains('open'));
+			setOpen(!menu || !menu.classList.contains('open'));
 		});
 	}
 
-	menu.querySelectorAll('a').forEach(link => {
-		link.addEventListener('click', closeMenu);
-	});
+	if (menu) {
+		menu.querySelectorAll('a').forEach(link => {
+			link.addEventListener('click', closeMenu);
+		});
+	}
 
 	document.addEventListener('click', (e) => {
-		if (!menu.contains(e.target) && !(burger && burger.contains(e.target)) && !(mobileIcon && mobileIcon.contains(e.target))) {
+		if (menu && !menu.contains(e.target) && !(burger && burger.contains(e.target)) && !(mobileIcon && mobileIcon.contains(e.target))) {
 			closeMenu();
 		}
 	});
@@ -39,4 +41,14 @@ document.addEventListener('DOMContentLoaded', () => {
 	document.addEventListener('keydown', (e) => {
 		if (e.key === 'Escape') closeMenu();
 	});
+
+	const v = document.getElementById('localVideo');
+	if (v) {
+		v.muted = true;
+		v.playsInline = true;
+		const p = v.play && v.play();
+		if (p && typeof p.then === 'function') {
+			p.catch(() => {});
+		}
+	}
 });

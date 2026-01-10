@@ -118,7 +118,10 @@ header {
 }
 
 .desktop-nav {
-    display: none;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position: relative;
 }
 
 .desktop-nav a {
@@ -151,7 +154,6 @@ header {
 
 .desktop-burger.active { color: #ff4d4d; }
 
-
 .hero {
     height: 670px;
     position: relative;
@@ -162,7 +164,6 @@ header {
     overflow: hidden;
 }
 
-
 .hero::before {
     content: "";
     position: absolute;
@@ -172,7 +173,6 @@ header {
     transform: scale(1.03);
     z-index: 0;
 }
-
 
 .hero-overlay {
     width: 100%;
@@ -255,7 +255,6 @@ header {
 .icon-item small {
     color: var(--text-gray);
 }
-
 
 .section-banner {
     background-color: var(--primary-red);
@@ -408,46 +407,80 @@ footer {
 }
 
 .video-section {
+    position: relative;
+    width: 100%;
+    height: 100vh;
     padding: 0;
-    margin-bottom: 48px;
+    margin: 0 0 48px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
 }
 
 .video-section .video-wrapper {
+    position: absolute;
+    inset: 0;
     width: 100%;
-    max-width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 0;
 }
 
-.video-section video {
-    width: 100%;
-    height: 60vh;
+.background-video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100vw;
+    height: 100vh;
     object-fit: cover;
-    display: block;
-    border-radius: 0;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.video-section .container {
+    position: relative;
+    z-index: 0;
+    width: 90%;
+    max-width: 1200px;
+    padding: 20px 0;
+}
+
+.video-section .video-title {
+    margin: 0;
+    color: var(--text-white);
+    text-align: center;
+    font-size: 1.4rem;
 }
 
 @media (min-width: 900px) {
-    .video-section {
-        margin-bottom: 64px;
-    }
-
-    .video-section video {
-        height: 70vh;
-    }
+    .video-section .video-title { font-size: 2rem; }
 }
-
 @media (max-width: 899px) {
-    .video-section video {
-        width: 100%;
-        height: auto;
-        aspect-ratio: 16/9;
-        object-fit: contain;
-        max-height: 45vh;
-        background: #000;
-    }
+    .video-section { height: 60vh; }
+    .background-video { width: 100vw; height: 60vh; }
+}
+
+.video-caption {
+    margin: 24px auto 48px;
+    text-align: center;
+}
+
+.video-caption .video-title {
+    margin: 0;
+    color: var(--text-white);
+    font-size: 1.4rem;
 }
 
 @media (min-width: 900px) {
+    .video-caption .video-title { font-size: 2rem; }
+}
+@media (max-width: 899px) {
+    .video-caption { margin-top: 18px; }
+}
 
+@media (min-width: 900px) {
     .mobile-menu-icon {
         display: none;
     }
@@ -572,7 +605,6 @@ footer {
     min-width: 220px;
     display: none;
     z-index: 30;
-    overflow: hidden;
 }
 
 .desktop-menu.open {
@@ -602,9 +634,50 @@ footer {
 
 .desktop-nav { position: relative; }
 
-
 @media (max-width: 899px) {
-    .desktop-menu { display: none !important; }
+    .desktop-nav a { display: none; }
+    .desktop-burger { display: inline-flex; z-index: 80; }
+
+    .desktop-menu {
+        display: none;
+        position: fixed;
+        left: 0;
+        right: 0;
+        top: 60px;
+        margin: 0 auto;
+        width: 100%;
+        max-width: 1200px;
+        border-radius: 8px;
+        z-index: 9999;
+        background: #fff;
+        color: #222;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+        padding: 8px 0;
+    }
+
+    .desktop-menu.open { display: block; }
+
+    .desktop-menu ul { margin: 0; padding: 8px 0; }
+
+    .desktop-menu a {
+        display: block;
+        padding: 10px 16px;
+        color: #222;
+        font-weight: 600;
+        font-size: 1rem;
+        text-decoration: none;
+    }
+
+    .desktop-menu a:hover,
+    .desktop-menu a:focus {
+        background: rgba(0,0,0,0.05);
+        color: #222;
+    }
+}
+
+.no-scroll, .no-scroll html, .no-scroll body {
+    overflow: hidden !important;
+    height: 100%;
 }
 
 .contact-section .contact {
@@ -634,7 +707,7 @@ footer {
 
 .contact-form input[type="text"],
 .contact-form input[type="email"],
-.contact-form input[type="tel"],
+contact-form input[type="tel"],
 .contact-form input[type="date"],
 .contact-form input[type="file"],
 .contact-form textarea {

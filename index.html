@@ -39,9 +39,6 @@
                     </ul>
                 </div>
             </nav>
-            <div class="mobile-menu-icon">
-                <i class="fas fa-bars"></i>
-            </div>
         </div>
     </header>
 
@@ -163,25 +160,17 @@
         </div>
     </section>
 
-    <section class="video-section container">
-        <h2>Трейлери майбутніх релізів - Marvel's Wolverine</h2>
+    <section class="video-section">
         <div class="video-wrapper">
-            <video id="localVideo" controls playsinline preload="metadata" autoplay muted loop>
+            <video id="localVideo" class="background-video" playsinline autoplay muted loop preload="auto">
                 <source src="videos/video.mp4" type="video/mp4">
             </video>
         </div>
     </section>
 
-    <script>
-    (function(){
-        const v = document.getElementById('localVideo');
-        const isTouch = ('ontouchstart' in window) || (navigator.maxTouchPoints && navigator.maxTouchPoints > 0) || window.matchMedia('(pointer: coarse)').matches;
-        if (v && isTouch) {
-            v.removeAttribute('autoplay');
-            v.pause();
-        }
-    })();
-    </script>
+    <div class="container video-caption">
+        <h2 class="video-title">Трейлери майбутніх релізів - Marvel's Wolverine</h2>
+    </div>
 
     <footer>
         <div class="container footer-content">
